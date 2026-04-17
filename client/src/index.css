@@ -1,0 +1,234 @@
+@import url('https://fonts.googleapis.com/css2?family=Noto+Sans:ital,wght@0,400;0,500;0,600;0,700;1,400&family=Noto+Serif:wght@400;600;700&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* ── Government Portal Design Tokens ── */
+:root {
+  --gov-navy:        #1a3a6b;
+  --gov-navy-dark:   #0f2348;
+  --gov-navy-light:  #2a5298;
+  --gov-accent:      #f47920;
+  --gov-saffron:     #FF6200;
+  --gov-green:       #138808;
+  --gov-white:       #ffffff;
+  --gov-bg:          #eef2f7;
+  --gov-bg-alt:      #f5f7fa;
+  --gov-border:      #b0bcd4;
+  --gov-border-dark: #8899bb;
+  --gov-text:        #1c2b4a;
+  --gov-text-muted:  #4a5a7a;
+  --gov-red:         #c0392b;
+  --gov-red-light:   #fff0ee;
+
+  background-color: var(--gov-bg);
+  color: var(--gov-text);
+  font-family: 'Noto Sans', Arial, sans-serif;
+}
+
+*, *::before, *::after { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  padding: 0;
+  min-height: 100vh;
+  overflow-x: hidden;
+  font-family: 'Noto Sans', Arial, sans-serif;
+  font-size: 14px;
+  line-height: 1.6;
+}
+
+/* ── Government Card ── */
+.gov-card {
+  background: var(--gov-white);
+  border: 1px solid var(--gov-border);
+  border-radius: 4px;
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.07);
+}
+
+/* ── Legacy glass-card mapped to gov-card ── */
+.glass-card {
+  background: var(--gov-white);
+  border: 1px solid var(--gov-border);
+  border-radius: 4px;
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.07);
+  backdrop-filter: none;
+}
+
+/* ── Section heading with underline ── */
+.gov-section-title {
+  font-size: 1rem;
+  font-weight: 700;
+  color: var(--gov-navy);
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  padding-bottom: 8px;
+  border-bottom: 3px solid var(--gov-navy);
+  margin-bottom: 16px;
+}
+
+/* ── Form elements ── */
+.gov-label {
+  display: block;
+  font-size: 12px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: var(--gov-text-muted);
+  margin-bottom: 5px;
+}
+
+.gov-input {
+  width: 100%;
+  background: #fff;
+  border: 1px solid var(--gov-border);
+  border-radius: 2px;
+  padding: 9px 12px;
+  font-family: 'Noto Sans', Arial, sans-serif;
+  font-size: 14px;
+  color: var(--gov-text);
+  outline: none;
+  transition: border-color 0.2s;
+}
+
+.gov-input:focus {
+  border-color: var(--gov-navy-light);
+  box-shadow: 0 0 0 3px rgba(42, 82, 152, 0.15);
+}
+
+/* ── Buttons ── */
+.gov-btn-primary {
+  background: var(--gov-navy);
+  color: #fff;
+  border: none;
+  border-radius: 2px;
+  padding: 10px 24px;
+  font-family: 'Noto Sans', Arial, sans-serif;
+  font-weight: 700;
+  font-size: 13px;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  cursor: pointer;
+  transition: background 0.2s;
+}
+.gov-btn-primary:hover { background: var(--gov-navy-light); }
+
+.gov-btn-secondary {
+  background: transparent;
+  color: var(--gov-navy);
+  border: 1px solid var(--gov-navy);
+  border-radius: 2px;
+  padding: 9px 20px;
+  font-family: 'Noto Sans', Arial, sans-serif;
+  font-weight: 600;
+  font-size: 13px;
+  cursor: pointer;
+  transition: background 0.2s, color 0.2s;
+}
+.gov-btn-secondary:hover { background: var(--gov-navy); color: #fff; }
+
+.gov-btn-danger {
+  background: var(--gov-red);
+  color: #fff;
+  border: none;
+  border-radius: 2px;
+  padding: 10px 24px;
+  font-family: 'Noto Sans', Arial, sans-serif;
+  font-weight: 700;
+  font-size: 13px;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  cursor: pointer;
+  transition: background 0.2s;
+}
+.gov-btn-danger:hover { background: #a93226; }
+
+/* ── Status badges ── */
+.gov-badge {
+  display: inline-block;
+  padding: 2px 10px;
+  font-size: 10px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  border-radius: 2px;
+}
+.gov-badge-ok    { background: #d4edda; color: #155724; border: 1px solid #c3e6cb; }
+.gov-badge-warn  { background: #fff3cd; color: #856404; border: 1px solid #ffc107; }
+.gov-badge-crit  { background: #f8d7da; color: #721c24; border: 1px solid #f5c6cb; }
+.gov-badge-navy  { background: var(--gov-navy); color: #fff; }
+
+/* ── Table ── */
+.gov-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 13px;
+}
+.gov-table th {
+  background: var(--gov-navy);
+  color: #fff;
+  padding: 10px 14px;
+  text-align: left;
+  font-weight: 700;
+  font-size: 11px;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+}
+.gov-table td {
+  padding: 9px 14px;
+  border-bottom: 1px solid var(--gov-border);
+  color: var(--gov-text);
+}
+.gov-table tr:nth-child(even) td { background: #f7f9fc; }
+.gov-table tr:hover td { background: #e8eef8; }
+
+/* ── Progress bar ── */
+.gov-progress-track {
+  width: 100%;
+  height: 8px;
+  background: #dde4ef;
+  border-radius: 0;
+  overflow: hidden;
+}
+.gov-progress-bar {
+  height: 100%;
+  background: var(--gov-navy-light);
+  transition: width 0.8s ease;
+}
+.gov-progress-bar.critical { background: var(--gov-red); }
+
+/* ── Info strip / stat box ── */
+.gov-stat {
+  background: #fff;
+  border: 1px solid var(--gov-border);
+  border-top: 4px solid var(--gov-navy);
+  padding: 16px 20px;
+}
+.gov-stat-value {
+  font-size: 2rem;
+  font-weight: 700;
+  color: var(--gov-navy);
+  line-height: 1;
+}
+.gov-stat-label {
+  font-size: 11px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: var(--gov-text-muted);
+  margin-top: 4px;
+}
+
+/* ── Tricolour stripe ── */
+.tricolour-bar {
+  height: 6px;
+  background: linear-gradient(to right, var(--gov-saffron) 33.33%, #fff 33.33% 66.66%, var(--gov-green) 66.66%);
+}
+
+/* ── Utility ── */
+.page-container {
+  max-width: 1280px;
+  margin: 0 auto;
+  padding: 0 24px;
+}
